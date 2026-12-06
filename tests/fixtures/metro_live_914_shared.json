@@ -1,0 +1,115 @@
+{
+ "timestamp": 1796585756832,
+ "linies": [
+  {
+   "codi_linia": 91,
+   "nom_linia": "L9S",
+   "nom_familia": "Metro",
+   "codi_familia": 1,
+   "color_linia": "FB712B",
+   "estacions": [
+    {
+     "codi_via": 1,
+     "id_sentit": 1,
+     "codi_estacio": 914,
+     "linies_trajectes": [
+      {
+       "codi_linia": 101,
+       "nom_linia": "L10S",
+       "color_linia": "00A6D6",
+       "codi_trajecte": "1011",
+       "desti_trajecte": "Collblanc",
+       "propers_trens": []
+      },
+      {
+       "codi_linia": 91,
+       "nom_linia": "L9S",
+       "color_linia": "FB712B",
+       "codi_trajecte": "0911",
+       "desti_trajecte": "Zona Universitària",
+       "propers_trens": []
+      }
+     ]
+    },
+    {
+     "codi_via": 2,
+     "id_sentit": 2,
+     "codi_estacio": 914,
+     "linies_trajectes": [
+      {
+       "codi_linia": 101,
+       "nom_linia": "L10S",
+       "color_linia": "00A6D6",
+       "codi_trajecte": "1012",
+       "desti_trajecte": "ZAL | Riu Vell",
+       "propers_trens": []
+      },
+      {
+       "codi_linia": 91,
+       "nom_linia": "L9S",
+       "color_linia": "FB712B",
+       "codi_trajecte": "0912",
+       "desti_trajecte": "Aeroport T1",
+       "propers_trens": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codi_linia": 101,
+   "nom_linia": "L10S",
+   "nom_familia": "Metro",
+   "codi_familia": 1,
+   "color_linia": "00A6D6",
+   "estacions": [
+    {
+     "codi_via": 1,
+     "id_sentit": 1,
+     "codi_estacio": 914,
+     "linies_trajectes": [
+      {
+       "codi_linia": 101,
+       "nom_linia": "L10S",
+       "color_linia": "00A6D6",
+       "codi_trajecte": "1011",
+       "desti_trajecte": "Collblanc",
+       "propers_trens": []
+      },
+      {
+       "codi_linia": 91,
+       "nom_linia": "L9S",
+       "color_linia": "FB712B",
+       "codi_trajecte": "0911",
+       "desti_trajecte": "Zona Universitària",
+       "propers_trens": []
+      }
+     ]
+    },
+    {
+     "codi_via": 2,
+     "id_sentit": 2,
+     "codi_estacio": 914,
+     "linies_trajectes": [
+      {
+       "codi_linia": 101,
+       "nom_linia": "L10S",
+       "color_linia": "00A6D6",
+       "codi_trajecte": "1012",
+       "desti_trajecte": "ZAL | Riu Vell",
+       "propers_trens": []
+      },
+      {
+       "codi_linia": 91,
+       "nom_linia": "L9S",
+       "color_linia": "FB712B",
+       "codi_trajecte": "0912",
+       "desti_trajecte": "Aeroport T1",
+       "propers_trens": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "timestamp": 1796585756713,
+ "linies": [
+  {
+   "codi_linia": 1,
+   "nom_linia": "L1",
+   "nom_familia": "Metro",
+   "codi_familia": 1,
+   "color_linia": "CE1126",
+   "estacions": [
+    {
+     "codi_via": 1,
+     "id_sentit": 1,
+     "codi_estacio": 140,
+     "linies_trajectes": [
+      {
+       "codi_linia": 1,
+       "nom_linia": "L1",
+       "color_linia": "CE1126",
+       "codi_trajecte": "0012",
+       "desti_trajecte": "Hospital de Bellvitge",
+       "propers_trens": [
+        {
+         "codi_servei": "103",
+         "temps_arribada": 1796585762000
+        },
+        {
+         "codi_servei": "104",
+         "temps_arribada": 1796586032000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "codi_via": 2,
+     "id_sentit": 2,
+     "codi_estacio": 140,
+     "linies_trajectes": [
+      {
+       "codi_linia": 1,
+       "nom_linia": "L1",
+       "color_linia": "CE1126",
+       "codi_trajecte": "0012",
+       "desti_trajecte": "Hospital de Bellvitge",
+       "propers_trens": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

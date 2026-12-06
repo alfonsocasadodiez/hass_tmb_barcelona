@@ -1,0 +1,54 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ESTACIONS_LINIA.fid--3568b862_1a24cc804a0_-2ac",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1493825,
+     41.37551004
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "ID_ESTACIO_LINIA": 125,
+    "CODI_ESTACIO_LINIA": 122,
+    "ID_GRUP_ESTACIO": 122,
+    "CODI_GRUP_ESTACIO": 6660122,
+    "ID_ESTACIO": 39,
+    "CODI_ESTACIO": 122,
+    "NOM_ESTACIO": "Espanya",
+    "ORDRE_ESTACIO": 12,
+    "ID_LINIA": 4,
+    "CODI_LINIA": 1,
+    "NOM_LINIA": "L1",
+    "ORDRE_LINIA": 1,
+    "ID_TIPUS_SERVEI": 1,
+    "DESC_SERVEI": "Hospital de Bellvitge - Fondo",
+    "ORIGEN_SERVEI": "Hospital de Bellvitge",
+    "DESTI_SERVEI": "Fondo",
+    "ID_TIPUS_ACCESSIBILITAT": 3,
+    "NOM_TIPUS_ACCESSIBILITAT": "No accessible",
+    "ID_TIPUS_ESTAT": 1,
+    "NOM_TIPUS_ESTAT": "Operatiu",
+    "DATA_INAUGURACIO": "1926-06-09Z",
+    "DATA": "2026-12-05Z",
+    "COLOR_LINIA": "CE1126",
+    "PICTO": "L1",
+    "PICTO_GRUP": "L1L3"
+   }
+  }
+ ],
+ "totalFeatures": 1,
+ "numberMatched": 1,
+ "numberReturned": 1,
+ "timeStamp": "2026-12-06T19:30:18.351Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ }
+}

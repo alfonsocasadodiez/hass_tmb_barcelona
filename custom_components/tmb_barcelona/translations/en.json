@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TMB Barcelona — credentials",
+        "description": "You need a free TMB developer account: sign up at {api_url}, create an application, and copy its App ID and App Key here. You only enter them once; every stop you add later reuses them.",
+        "data": {
+          "app_id": "App ID",
+          "app_key": "App Key"
+        }
+      },
+      "stop": {
+        "title": "Add a stop or station",
+        "description": "Each stop or station you add becomes a device with one sensor per line (per line and direction for metro). Add every stop you want to follow, e.g. the one near home and the one near work.",
+        "menu_options": {
+          "locate": "Find it on a map",
+          "code": "I know the stop code"
+        }
+      },
+      "details": {
+        "title": "{stop_name} ({stop_code})",
+        "description": "Lines here: {lines}.\n\nThe display name names the device and its sensors: \"Home\" gives sensor.home_h12, sensor.home_v15… Pick something short you'll recognise on a dashboard, like Home or Work.\n\nLeave the line list empty to track every line at this stop, including night lines and lines that aren't running right now.",
+        "data": {
+          "stop_name": "Display name",
+          "lines": "Lines to track"
+        }
+      },
+      "reauth_confirm": {
+        "title": "TMB Barcelona — new credentials",
+        "description": "TMB rejected the stored App ID / App Key. Enter working ones from {api_url}; they are applied to every TMB stop.",
+        "data": {
+          "app_id": "App ID",
+          "app_key": "App Key"
+        }
+      },
+      "locate": {
+        "title": "Where is the stop?",
+        "description": "Type an address in the search box, or drag the marker to where you catch the bus or metro. Drag the circle's edge to set how far to look (up to {max_radius} m). The next step lists every stop inside the circle with its lines and where they go, so you can pick the right side of the street.",
+        "data": {
+          "transport_type": "Transport type",
+          "location": "Location"
+        }
+      },
+      "pick": {
+        "title": "Pick the stop",
+        "description": "{count} stops found, closest first. Each line shows where its buses go from that stop: pick the stop whose direction you travel in (stops on opposite sides of a street have different codes).",
+        "data": {
+          "stop": "Stop"
+        }
+      },
+      "code": {
+        "title": "Stop or station code",
+        "description": "**Bus**: the stop code is printed on the stop's sign and shown in the TMB app and on tmb.cat. It is different on each side of the street.\n**Metro**: station codes are per line, e.g. 122 is Espanya on L1 and 321 is Espanya on L3. The map search finds them for you.",
+        "data": {
+          "transport_type": "Transport type",
+          "stop_id": "Stop / station code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the TMB API, try again in a moment",
+      "invalid_auth": "TMB rejected this App ID / App Key",
+      "invalid_stop": "TMB has no stop or station with this code",
+      "no_stops_nearby": "No stops of this type inside the circle. Move the marker or make the circle bigger.",
+      "already_configured": "This stop / station is already added"
+    },
+    "abort": {
+      "already_configured": "This stop / station is already configured",
+      "reauth_successful": "Credentials updated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit stop / station {stop_id}",
+        "description": "Leave the line list empty to track every line.",
+        "data": {
+          "stop_name": "Display name",
+          "lines": "Lines to track"
+        }
+      }
+    }
+  },
+  "selector": {
+    "transport_type": {
+      "options": {
+        "bus": "Bus",
+        "metro": "Metro"
+      }
+    }
+  }
+}

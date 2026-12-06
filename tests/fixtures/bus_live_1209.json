@@ -1,0 +1,82 @@
+{
+ "timestamp": 1796595686172,
+ "parades": [
+  {
+   "codi_parada": "1209",
+   "nom_parada": "Gran Via - Balmes",
+   "linies_trajectes": [
+    {
+     "id_operador": 2,
+     "transit_namespace": "bus",
+     "codi_linia": 7,
+     "nom_linia": "7",
+     "id_sentit": 2,
+     "codi_trajecte": "0071",
+     "desti_trajecte": "Fòrum",
+     "propers_busos": [
+      {
+       "temps_arribada": 1796595900000,
+       "id_bus": 3664,
+       "info_bus": {
+        "accessibilitat": {
+         "estat_rampa": "SENSE_INCIDENCIA"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id_operador": 2,
+     "transit_namespace": "bus",
+     "codi_linia": 67,
+     "nom_linia": "67",
+     "id_sentit": 2,
+     "codi_trajecte": "0671",
+     "desti_trajecte": "Pl. Catalunya",
+     "propers_busos": [
+      {
+       "temps_arribada": 1796596142000,
+       "id_bus": 1857,
+       "info_bus": {
+        "accessibilitat": {
+         "estat_rampa": "SENSE_INCIDENCIA"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id_operador": 6,
+     "transit_namespace": "amb",
+     "codi_linia": "N13",
+     "nom_linia": "N13",
+     "id_sentit": 2,
+     "codi_trajecte": "N13-Barcelona",
+     "desti_trajecte": "Barcelona",
+     "propers_busos": [
+      {
+       "temps_arribada": 1796596788000
+      },
+      {
+       "temps_arribada": 1796597766000
+      }
+     ]
+    },
+    {
+     "id_operador": 6,
+     "transit_namespace": "amb",
+     "codi_linia": "N20",
+     "nom_linia": "N20",
+     "id_sentit": 2,
+     "codi_trajecte": "N20-Barcelona",
+     "desti_trajecte": "Barcelona",
+     "propers_busos": [
+      {
+       "temps_arribada": 1796596981000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

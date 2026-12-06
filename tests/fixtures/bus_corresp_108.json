@@ -1,0 +1,522 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-8d",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "Convencionals",
+    "ORDRE_FAMILIA": 14,
+    "ID_LINIA": 35,
+    "CODI_LINIA": 65,
+    "NOM_LINIA": "65",
+    "DESC_LINIA": "Pl. Espanya / El Prat",
+    "ORIGEN_LINIA": "Pl. Espanya",
+    "DESTI_LINIA": "El Prat",
+    "ORDRE_LINIA": 65,
+    "COLOR_LINIA": "DA291C",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció El Prat (Anada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "A",
+    "SENTIT_AGR": "A",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-8c",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "Convencionals",
+    "ORDRE_FAMILIA": 14,
+    "ID_LINIA": 48,
+    "CODI_LINIA": 109,
+    "NOM_LINIA": "109",
+    "DESC_LINIA": "Hospital Clínic / Polígon Zona Franca",
+    "ORIGEN_LINIA": "Hospital Clínic",
+    "DESTI_LINIA": "Polígon Zona Franca",
+    "ORDRE_LINIA": 109,
+    "COLOR_LINIA": "DA291C",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció Polígon Zona Franca (Anada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "A",
+    "SENTIT_AGR": "A",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-8b",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 6,
+    "NOM_FAMILIA": "Horitzontals",
+    "ORDRE_FAMILIA": 11,
+    "ID_LINIA": 327,
+    "CODI_LINIA": 212,
+    "NOM_LINIA": "H12",
+    "DESC_LINIA": "Gornal / Besòs Verneda",
+    "ORIGEN_LINIA": "Gornal",
+    "DESTI_LINIA": "Besòs Verneda",
+    "ORDRE_LINIA": 212,
+    "COLOR_LINIA": "003888",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció Gornal (Tornada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "T",
+    "SENTIT_AGR": "T",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-8a",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 6,
+    "NOM_FAMILIA": "Horitzontals",
+    "ORDRE_FAMILIA": 11,
+    "ID_LINIA": 331,
+    "CODI_LINIA": 216,
+    "NOM_LINIA": "H16",
+    "DESC_LINIA": "Pg. Zona Franca / Fòrum Campus Besòs",
+    "ORIGEN_LINIA": "Pg. Zona Franca",
+    "DESTI_LINIA": "Fòrum Campus Besòs",
+    "ORDRE_LINIA": 216,
+    "COLOR_LINIA": "003888",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció Pg. Zona Franca (Tornada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "T",
+    "SENTIT_AGR": "T",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-89",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "Convencionals",
+    "ORDRE_FAMILIA": 14,
+    "ID_LINIA": 524,
+    "CODI_LINIA": 46,
+    "NOM_LINIA": "46",
+    "DESC_LINIA": "Pl. Espanya / Aeroport BCN",
+    "ORIGEN_LINIA": "Pl. Espanya",
+    "DESTI_LINIA": "Aeroport BCN",
+    "ORDRE_LINIA": 46,
+    "COLOR_LINIA": "DA291C",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció Aeroport BCN (Anada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "A",
+    "SENTIT_AGR": "A",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-88",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 2,
+    "NOM_OPERADOR": "TB",
+    "CODI_FAMILIA": 11,
+    "NOM_FAMILIA": "XPRESBus",
+    "ORDRE_FAMILIA": 13,
+    "ID_LINIA": 2640,
+    "CODI_LINIA": 244,
+    "NOM_LINIA": "X2",
+    "DESC_LINIA": "Prat XPRES (Pl. Espanya - Av. Remolar)",
+    "ORIGEN_LINIA": "X2-Prat Xpres (Pl. Espanya)",
+    "DESTI_LINIA": "X2-Prat Xpres (Av. Remolar)",
+    "ORDRE_LINIA": 244,
+    "COLOR_LINIA": "010101",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 108,
+    "NOM_ELEMENT_CORRESP": null,
+    "DESC_CORRESP": "Direcció X2-Prat Xpres (Av. Remolar) (Anada)",
+    "NUM_SENTITS": 1,
+    "SENTIT": "A",
+    "SENTIT_AGR": "A",
+    "DIST_AGR": "0",
+    "BEARING_AGR": "0",
+    "DIRECTION_AGR": "-1",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-87",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 52,
+    "CODI_LINIA": 8,
+    "NOM_LINIA": "L8",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Molí Nou",
+    "ORIGEN_LINIA": null,
+    "DESTI_LINIA": null,
+    "ORDRE_LINIA": 8,
+    "COLOR_LINIA": "E274AA",
+    "COLOR_TEXT_LINIA": "ffffff",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-86",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 56,
+    "CODI_LINIA": 14,
+    "NOM_LINIA": "S4",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Olesa de Montserrat",
+    "ORIGEN_LINIA": null,
+    "DESTI_LINIA": null,
+    "ORDRE_LINIA": 14,
+    "COLOR_LINIA": "A78600",
+    "COLOR_TEXT_LINIA": "ffffff",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-85",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 59,
+    "CODI_LINIA": 18,
+    "NOM_LINIA": "S8",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Martorell Enllaç",
+    "ORIGEN_LINIA": null,
+    "DESTI_LINIA": null,
+    "ORDRE_LINIA": 18,
+    "COLOR_LINIA": "49C0DE",
+    "COLOR_TEXT_LINIA": "ffffff",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-84",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 60,
+    "CODI_LINIA": 5,
+    "NOM_LINIA": "R5",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Manresa",
+    "ORIGEN_LINIA": null,
+    "DESTI_LINIA": null,
+    "ORDRE_LINIA": 5,
+    "COLOR_LINIA": "3dbfc3",
+    "COLOR_TEXT_LINIA": "ffffff",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-83",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 61,
+    "CODI_LINIA": 61,
+    "NOM_LINIA": "R6",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Igualada",
+    "ORIGEN_LINIA": null,
+    "DESTI_LINIA": null,
+    "ORDRE_LINIA": 61,
+    "COLOR_LINIA": "b3b3b3",
+    "COLOR_TEXT_LINIA": "ffffff",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-82",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 97,
+    "CODI_LINIA": 13,
+    "NOM_LINIA": "S3",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Can Ros",
+    "ORIGEN_LINIA": "Barcelona Pl. Espanya",
+    "DESTI_LINIA": "Can Ros",
+    "ORDRE_LINIA": 13,
+    "COLOR_LINIA": "4F868E",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CORRESP_PARADES.fid--3568b862_1a24cc804a0_-81",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14790194,
+     41.37428177
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "CODI_PARADA": 108,
+    "ID_OPERADOR": 3,
+    "NOM_OPERADOR": "FGC",
+    "CODI_FAMILIA": 1,
+    "NOM_FAMILIA": "FGC",
+    "ORDRE_FAMILIA": 20,
+    "ID_LINIA": 100,
+    "CODI_LINIA": 19,
+    "NOM_LINIA": "S9",
+    "DESC_LINIA": "Barcelona Pl. Espanya - Quatre Camins",
+    "ORIGEN_LINIA": "Barcelona Pl. Espanya",
+    "DESTI_LINIA": "Quatre Camins",
+    "ORDRE_LINIA": 19,
+    "COLOR_LINIA": "DF4661",
+    "COLOR_TEXT_LINIA": "FFFFFF",
+    "CODI_ELEMENT_CORRESP": 202,
+    "NOM_ELEMENT_CORRESP": "Pl. Espanya",
+    "DESC_CORRESP": "Estació Pl. Espanya",
+    "NUM_SENTITS": 2,
+    "SENTIT": "AT",
+    "SENTIT_AGR": "AT",
+    "DIST_AGR": "80.80",
+    "BEARING_AGR": "47.47",
+    "DIRECTION_AGR": "60.60",
+    "DATA": "2026-12-05Z"
+   }
+  }
+ ],
+ "totalFeatures": 13,
+ "numberMatched": 13,
+ "numberReturned": 13,
+ "timeStamp": "2026-12-06T19:30:35.264Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ }
+}

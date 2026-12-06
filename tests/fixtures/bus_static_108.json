@@ -1,0 +1,48 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "PARADES_ACTIVES.698907",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1471762,
+     41.37376223
+    ]
+   },
+   "geometry_name": "GEOMETRY",
+   "properties": {
+    "ID_PARADA": 698907,
+    "CODI_PARADA": 108,
+    "NOM_PARADA": "Pl Espanya - FGC",
+    "DESC_PARADA": "Corts Catalanes/Sant Roc",
+    "CODI_INTERC": 1,
+    "NOM_INTERC": "Espanya",
+    "NOM_TIPUS_PARADA": "FOSTDB",
+    "NOM_TIPUS_SIMPLE_PARADA": "Marquesina",
+    "DESC_TIPUS_PARADA": "Marq. Foster 4m Doble",
+    "TIPIFICACIO_PARADA": "NXB",
+    "ADRECA": "Gran Via Corts Catalanes, 351",
+    "ID_POBLACIO": 748,
+    "NOM_POBLACIO": "Barcelona",
+    "ID_DISTRICTE": 623,
+    "NOM_DISTRICTE": "Sants-Montjuïc",
+    "DATA": "2026-12-05Z",
+    "NOM_VIA": "Gran Via de les Corts Catalanes",
+    "NOM_PROPERA_VIA": "Carrer de Sant Roc",
+    "PUNTS_PARADA": 2
+   }
+  }
+ ],
+ "totalFeatures": 1,
+ "numberMatched": 1,
+ "numberReturned": 1,
+ "timeStamp": "2026-12-06T19:35:57.550Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ }
+}
