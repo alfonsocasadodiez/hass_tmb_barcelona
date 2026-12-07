@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://hacs.xyz/docs/faq/custom_repositories/"><img src="https://img.shields.io/badge/HACS-custom-41BDF5" alt="HACS custom repository"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.12%2B-18BCF2" alt="Home Assistant 2024.12+">
-  <img src="https://img.shields.io/badge/version-1.4.0-E30613" alt="Version 1.4.0">
+  <img src="https://img.shields.io/badge/version-1.5.0-E30613" alt="Version 1.5.0">
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ You need Home Assistant 2024.12 or newer. For TMB buses and metro you also need 
 
 Go to Settings → Devices & services → Add integration → TMB Barcelona. You can find the stop in two ways:
 
-- **On a map.** Pick the network, search for an address (or drag the marker) and set how far to look. You'll get a list of the stops nearby with their lines and where each one goes.
+- **On a map.** Pick the network, search for an address (or drag the marker) and set how far to look. You'll get a map of the stops nearby with numbered pins, and a list with the same numbers showing each stop's lines and where they go.
 - **By code.**
   - TMB buses: the code is on the stop's sign, in the TMB app and on [tmb.cat](https://www.tmb.cat). Each side of the street has a different code.
   - TMB metro: codes are per line, so Espanya is 122 on L1 and 321 on L3.
@@ -118,7 +118,7 @@ automation:
 
 ## Dashboard cards
 
-The cards are bundled with the integration, so there's nothing extra to install or add as a resource. Edit a dashboard, click Add card and search for "TMB". Both cards have a visual editor.
+The cards are bundled with the integration, so there's nothing extra to install or add as a resource. Edit a dashboard, click Add card and either search for "TMB" under By card, or pick one of the stop's sensors under By entity: both cards are suggested there, already set up with every line at that stop. Both cards have a visual editor.
 
 **TMB Timetable** lists the next departures. Groups are handy for keeping each direction of a commute separate:
 
@@ -182,6 +182,6 @@ Data comes from:
 - [Renfe](https://data.renfe.com): the Cercanías timetable, realtime and train positions, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [TRAM](https://www.tram.cat): the Trambaix and Trambesòs timetables, through the Mobility Database when TRAM's own server is down.
 
- The map uses [MapLibre GL](https://maplibre.org) and [VersaTiles](https://versatiles.org) tiles built from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. The cards started from Mattias Sjödin's [Trafiklab Timetable Card](https://github.com/MrSjodin/HomeAssistant_Trafiklab_Timetable_Card) and are licensed under [CC BY-NC 4.0](custom_components/tmb_barcelona/frontend/LICENSE). The open-source packages built into them are listed with their licences in [THIRD_PARTY_LICENSES.txt](custom_components/tmb_barcelona/frontend/THIRD_PARTY_LICENSES.txt).
+ The map of stops in the setup dialog uses [OpenStreetMap's standard tiles](https://www.openstreetmap.org/copyright). The map card uses [MapLibre GL](https://maplibre.org) and [VersaTiles](https://versatiles.org) tiles built from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. The cards started from Mattias Sjödin's [Trafiklab Timetable Card](https://github.com/MrSjodin/HomeAssistant_Trafiklab_Timetable_Card) and are licensed under [CC BY-NC 4.0](custom_components/tmb_barcelona/frontend/LICENSE). The open-source packages built into them are listed with their licences in [THIRD_PARTY_LICENSES.txt](custom_components/tmb_barcelona/frontend/THIRD_PARTY_LICENSES.txt).
 
 This isn't an official project of any of these operators and isn't affiliated with them. The TMB name and logo belong to Transports Metropolitans de Barcelona.

@@ -43,7 +43,7 @@
       },
       "pick": {
         "title": "Pick the stop",
-        "description": "{count} stops found, closest first. Each line shows where it goes from that stop: for buses, pick the stop whose direction you travel in (stops on opposite sides of a street have different codes).",
+        "description": "{map}{count} stops found, closest first; the numbers match the pins on the map. Each line shows where it goes from that stop: for buses, pick the stop whose direction you travel in (stops on opposite sides of a street have different codes).",
         "data": {
           "stop": "Stop"
         }

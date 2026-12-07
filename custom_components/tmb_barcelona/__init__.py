@@ -11,7 +11,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from . import websocket
+from . import stop_map, websocket
 from .cards import async_register_cards
 from .api import TmbAuthError, TmbClient, TmbError
 from .const import (
@@ -34,6 +34,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     websocket.async_setup(hass)
+    stop_map.async_setup(hass)
     await async_register_cards(hass)
     return True
 

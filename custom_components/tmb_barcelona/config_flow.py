@@ -47,6 +47,7 @@ from .const import (
 )
 from .coordinator import TmbConfigEntry
 from .gtfs import arrivals as gtfs_arrivals
+from .stop_map import async_stop_map_url
 from .transit import TransitError, get_hub, stop_info
 
 _LOGGER = logging.getLogger(__name__)
@@ -150,6 +151,7 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._location: dict[str, float] | None = None
         self._nearby: list[tuple[StopPoint, float]] = []
         self._picked: StopPoint | None = None
+        self._map_url: str | None = None
         # A TMB step waiting for credentials: (step, its input).
         self._resume: tuple[str, dict[str, Any]] | None = None
 
@@ -209,8 +211,12 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 loc = self._location
                 radius = min(max(float(loc.get("radius") or DEFAULT_RADIUS_M), 100.0), MAX_RADIUS_M)
-                self._nearby = nearest_stops(index, float(loc["latitude"]), float(loc["longitude"]), radius)
+                centre = (float(loc["latitude"]), float(loc["longitude"]))
+                self._nearby = nearest_stops(index, *centre, radius)
                 if self._nearby:
+                    self._map_url = await async_stop_map_url(
+                        self.hass, centre, radius, [(p.lat, p.lon) for p, _ in self._nearby]
+                    )
                     return await self.async_step_pick()
                 errors["base"] = "no_stops_nearby"
 
@@ -252,12 +258,12 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
             SelectOptionDict(
                 value=str(point.code),
                 label=(
-                    f"{point.name} ({point.code}) · {round(dist)} m"
+                    f"{number}. {point.name} ({point.code}) · {round(dist)} m"
                     + (f" · {lines}" if (lines := _describe_lines(point)) else "")
                     + (" · ✓ already added" if f"{DOMAIN}_{self._transport}_{point.code}" in configured else "")
                 ),
             )
-            for point, dist in self._nearby
+            for number, (point, dist) in enumerate(self._nearby, 1)
         ]
         options.append(SelectOptionDict(value=SEARCH_AGAIN, label="↩ None of these: search somewhere else"))
         return self.async_show_form(
@@ -266,7 +272,11 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
                 {vol.Required(CONF_STOP): SelectSelector(SelectSelectorConfig(options=options, mode=SelectSelectorMode.LIST))}
             ),
             errors=errors,
-            description_placeholders={"count": str(len(self._nearby))},
+            description_placeholders={
+                "count": str(len(self._nearby)),
+                # Numbered pins matching the list; left out if the base map couldn't be fetched.
+                "map": f"![Map of the stops found]({self._map_url})\n\n" if self._map_url else "",
+            },
         )
 
     async def async_step_code(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

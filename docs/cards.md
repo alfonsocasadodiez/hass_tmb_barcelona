@@ -2,7 +2,7 @@
 
 The TMB Barcelona integration includes two Lovelace cards and loads them on every dashboard: **TMB Timetable** (`custom:tmb-timetable-card`) and **TMB Map** (`custom:tmb-map-card`). This page lists all their options.
 
-Both cards appear in the card picker as **TMB Timetable** and **TMB Map**. They have visual editors, and the entity picker only offers TMB sensors.
+Both cards appear in the card picker as **TMB Timetable** and **TMB Map** (search for "TMB" under By card). Under By entity, picking any of the integration's sensors suggests both cards, set up with every line at that sensor's stop; the map is left out for metro stations, which have no vehicles to show. The cards have visual editors, and their entity picker only offers the integration's sensors.
 
 ## Timetable card
 
