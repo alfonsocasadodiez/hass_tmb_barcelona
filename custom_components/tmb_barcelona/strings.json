@@ -1,9 +1,9 @@
 {
   "config": {
     "step": {
-      "user": {
-        "title": "TMB Barcelona — credentials",
-        "description": "You need a free TMB developer account: sign up at {api_url}, create an application, and copy its App ID and App Key here. You only enter them once; every stop you add later reuses them.",
+      "credentials": {
+        "title": "TMB credentials",
+        "description": "TMB buses and metro need a free TMB developer account: sign up at {api_url}, create an application, and copy its App ID and App Key here. You only enter them once; every TMB stop you add later reuses them. AMB, FGC, Rodalies and TRAM stops don't need an account.",
         "data": {
           "app_id": "App ID",
           "app_key": "App Key"
@@ -11,7 +11,7 @@
       },
       "stop": {
         "title": "Add a stop or station",
-        "description": "Each stop or station you add becomes a device with one sensor per line (per line and direction for metro). Add every stop you want to follow, e.g. the one near home and the one near work.",
+        "description": "Each stop or station you add becomes a device with one sensor per line (per line and direction for metro, trains and trams). Add every stop you want to follow, e.g. the one near home and the one near work.",
         "menu_options": {
           "locate": "Find it on a map",
           "code": "I know the stop code"
@@ -35,32 +35,32 @@
       },
       "locate": {
         "title": "Where is the stop?",
-        "description": "Type an address in the search box, or drag the marker to where you catch the bus or metro. Drag the circle's edge to set how far to look (up to {max_radius} m). The next step lists every stop inside the circle with its lines and where they go, so you can pick the right side of the street.",
+        "description": "Pick the network, then type an address in the search box or drag the marker to where you catch it. Drag the circle's edge to set how far to look (up to {max_radius} m). The next step lists every stop inside the circle with its lines and where they go.\n\nThe first search on AMB, FGC, Rodalies or TRAM downloads its timetable, which can take a minute.",
         "data": {
-          "transport_type": "Transport type",
+          "transport_type": "Network",
           "location": "Location"
         }
       },
       "pick": {
         "title": "Pick the stop",
-        "description": "{count} stops found, closest first. Each line shows where its buses go from that stop: pick the stop whose direction you travel in (stops on opposite sides of a street have different codes).",
+        "description": "{count} stops found, closest first. Each line shows where it goes from that stop: for buses, pick the stop whose direction you travel in (stops on opposite sides of a street have different codes).",
         "data": {
           "stop": "Stop"
         }
       },
       "code": {
         "title": "Stop or station code",
-        "description": "**Bus**: the stop code is printed on the stop's sign and shown in the TMB app and on tmb.cat. It is different on each side of the street.\n**Metro**: station codes are per line, e.g. 122 is Espanya on L1 and 321 is Espanya on L3. The map search finds them for you.",
+        "description": "**TMB bus**: the code on the stop's sign, also in the TMB app. It is different on each side of the street.\n**TMB metro**: station codes are per line, e.g. 122 is Espanya on L1 and 321 is Espanya on L3.\n**AMB bus**: the stop code from the AMB app or the stop's sign (stops shared with TMB use the TMB code).\n**FGC**: the station's letters, e.g. PC for Plaça Catalunya.\n**Rodalies**: Renfe's station code, e.g. 71801 for Barcelona-Sants.\n**TRAM**: the stop number, e.g. 172 for Francesc Macià.\n\nThe map search finds all of these for you.",
         "data": {
-          "transport_type": "Transport type",
+          "transport_type": "Network",
           "stop_id": "Stop / station code"
         }
       }
     },
     "error": {
-      "cannot_connect": "Cannot reach the TMB API, try again in a moment",
+      "cannot_connect": "Cannot reach the operator's servers, try again in a moment",
       "invalid_auth": "TMB rejected this App ID / App Key",
-      "invalid_stop": "TMB has no stop or station with this code",
+      "invalid_stop": "There's no stop or station with this code on this network",
       "no_stops_nearby": "No stops of this type inside the circle. Move the marker or make the circle bigger.",
       "already_configured": "This stop / station is already added"
     },
@@ -84,8 +84,12 @@
   "selector": {
     "transport_type": {
       "options": {
-        "bus": "Bus",
-        "metro": "Metro"
+        "bus": "TMB bus",
+        "metro": "TMB metro",
+        "amb": "AMB bus (metropolitan area, night buses, Aerobús)",
+        "fgc": "FGC (Ferrocarrils de la Generalitat)",
+        "rodalies": "Rodalies de Catalunya (Renfe)",
+        "tram": "TRAM (Trambaix and Trambesòs)"
       }
     }
   }

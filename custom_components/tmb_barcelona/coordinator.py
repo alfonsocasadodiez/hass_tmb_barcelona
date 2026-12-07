@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import logging
 import time
+from typing import TYPE_CHECKING
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -13,6 +14,10 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api import Arrival, RoutePath, StopInfo, TmbAuthError, TmbClient, TmbError
 from .const import CONF_LINES, STALE_GRACE, TRANSPORT_BUS, UPDATE_INTERVAL
+from .gtfs import GtfsStatic, arrivals as gtfs_arrivals
+
+if TYPE_CHECKING:
+    from .transit import TransitHub
 
 _LOGGER = logging.getLogger(__package__)
 
@@ -21,8 +26,9 @@ ROUTE_RETRY_S = 3600
 
 @dataclass
 class TmbRuntimeData:
-    coordinator: TmbCoordinator
+    coordinator: TmbCoordinator | GtfsCoordinator
     info: StopInfo | None
+    hub: TransitHub | None = None
 
 
 type TmbConfigEntry = ConfigEntry[TmbRuntimeData]
@@ -103,3 +109,47 @@ class TmbCoordinator(DataUpdateCoordinator[dict[str, list[Arrival]]]):
             except TmbError as err:
                 _LOGGER.debug("%s: no route geometry for %s yet (%s)", self.name, line, err)
                 self._route_failed[line] = now
+
+
+class GtfsCoordinator(DataUpdateCoordinator[dict[str, list[Arrival]]]):
+    """Arrivals at one stop of an open-data system: the timetable, with realtime laid over it."""
+
+    config_entry: TmbConfigEntry
+
+    def __init__(
+        self, hass: HomeAssistant, entry: ConfigEntry, hub: TransitHub, stop_id: str, info: StopInfo | None
+    ) -> None:
+        super().__init__(
+            hass,
+            _LOGGER,
+            config_entry=entry,
+            name=f"{hub.system.name} {stop_id}",
+            update_interval=UPDATE_INTERVAL,
+        )
+        self.hub = hub
+        self.transport = hub.system.key
+        self.stop_id = stop_id
+        self.info = info
+        # The timetable is the fallback, so there is never "last known" data to serve.
+        self.stale = False
+        self.routes: dict[str, dict[int, RoutePath]] = {}
+        self._routes_from: GtfsStatic | None = None
+
+    async def _async_update_data(self) -> dict[str, list[Arrival]]:
+        from .transit import TransitError  # noqa: PLC0415  (transit imports HA helpers)
+
+        try:
+            static = await self.hub.async_static()
+        except TransitError as err:
+            raise UpdateFailed(str(err)) from err
+        realtime = await self.hub.async_realtime()
+        data = gtfs_arrivals(static, realtime, self.stop_id, time.time(), self.hub.system.per_direction)
+        if self._routes_from is not static:
+            self._routes_from = static
+            try:
+                self.routes = await self.hass.async_add_executor_job(
+                    static.routes_to_stop, self.stop_id, self.hub.system.per_direction
+                )
+            except (OSError, ValueError, KeyError) as err:
+                _LOGGER.debug("%s: no route geometry (%s)", self.name, err)
+        return data

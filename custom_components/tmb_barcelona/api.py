@@ -47,8 +47,13 @@ class Arrival:
     destination: str | None
     vehicle: str | None = None
     ramp_status: str | None = None
-    # Bus only: TMB direction (id_sentit, 1 or 2), to place the bus on the right route.
+    # Direction of travel (TMB bus: id_sentit 1 or 2; GTFS: direction 0 or 1), to place
+    # the vehicle on the right route.
     direction: int | None = None
+    # False when the time comes from the timetable (GTFS lines with no realtime for this trip).
+    realtime: bool = True
+    # Where the vehicle is, when the operator publishes it (FGC), as (lat, lon).
+    position: tuple[float, float] | None = None
 
 
 @dataclass
@@ -304,6 +309,12 @@ class RoutePath:
         (a_lat, a_lon), (b_lat, b_lon) = self.points[i - 1], self.points[i]
         return (a_lat + (b_lat - a_lat) * f, a_lon + (b_lon - a_lon) * f)
 
+    def metres_to_stop(self, lat: float, lon: float) -> float:
+        """How far along the route a vehicle at (lat, lon) still is from the stop (0 once past it)."""
+        _, seg, proj = _project(self.points, (lat, lon))
+        along = self.cumulative[seg - 1] + _dist(self.points[seg - 1], proj)
+        return max(0.0, self.stop_m - along)
+
     def place(self, seconds_to_stop: float, speed: float = BUS_SPEED_MPS) -> tuple[float, float, float]:
         """(lat, lon, metres to the stop) for a vehicle due in `seconds_to_stop`."""
         metres = min(max(seconds_to_stop, 0.0) * speed, self.stop_m)
@@ -352,25 +363,42 @@ def routes_to_stop(recs: Any, stops: Any, stop_id: int) -> dict[int, RoutePath]:
 
     out: dict[int, RoutePath] = {}
     for direction, stop in stop_points.items():
-        best: tuple[float, list[tuple[float, float]], int, tuple[float, float]] | None = None
-        for f in _list(recs, "features"):
-            if f.get("properties", {}).get("ID_SENTIT") != direction:
-                continue
-            points = _flatten(f.get("geometry") or {})
-            if len(points) < 2:
-                continue
-            off, seg, proj = _project(points, stop)
-            if best is None or off < best[0]:
-                best = (off, points, seg, proj)
-        if best is None or best[0] > 150:  # route doesn't pass this stop
-            continue
-        _, points, seg, proj = best
-        path = [*points[:seg], proj, *points[seg:]]
-        cumulative = [0.0]
-        for a, b in zip(path, path[1:]):
-            cumulative.append(cumulative[-1] + _dist(a, b))
-        out[direction] = RoutePath(direction, path, cumulative, cumulative[seg])
+        lines = [
+            points
+            for f in _list(recs, "features")
+            if f.get("properties", {}).get("ID_SENTIT") == direction
+            and len(points := _flatten(f.get("geometry") or {})) >= 2
+        ]
+        if path := path_to_stop(lines, stop, direction):
+            out[direction] = path
     return out
+
+
+def path_to_stop(
+    candidates: list[list[tuple[float, float]]],
+    stop: tuple[float, float],
+    direction: int,
+    tolerance_m: float = 150,
+) -> RoutePath | None:
+    """The candidate polyline closest to the stop, with the stop's place marked on it.
+
+    None if no candidate passes within `tolerance_m` of the stop.
+    """
+    best: tuple[float, list[tuple[float, float]], int, tuple[float, float]] | None = None
+    for points in candidates:
+        if len(points) < 2:
+            continue
+        off, seg, proj = _project(points, stop)
+        if best is None or off < best[0]:
+            best = (off, points, seg, proj)
+    if best is None or best[0] > tolerance_m:
+        return None
+    _, points, seg, proj = best
+    path = [*points[:seg], proj, *points[seg:]]
+    cumulative = [0.0]
+    for a, b in zip(path, path[1:]):
+        cumulative.append(cumulative[-1] + _dist(a, b))
+    return RoutePath(direction, path, cumulative, cumulative[seg])
 
 
 # ── stop picker ───────────────────────────────────────────────────────────────
@@ -378,9 +406,12 @@ def routes_to_stop(recs: Any, stops: Any, stop_id: int) -> dict[int, RoutePath]:
 
 @dataclass
 class StopPoint:
-    """A bus stop or a metro station (one per line, as TMB codes them) and its lines."""
+    """A stop or station and its lines (TMB metro: one per line, as TMB codes them).
 
-    code: int
+    Codes are ints for TMB, strings for GTFS systems ("001209", "PC").
+    """
+
+    code: int | str
     name: str
     lat: float
     lon: float

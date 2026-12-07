@@ -66,7 +66,7 @@ zones:            # optional: leave out to show every zone
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `entities` (required) | | TMB bus sensors to draw. Metro sensors are ignored. |
+| `entities` (required) | | Sensors to draw: buses (TMB, AMB), trains (FGC, Rodalies) and trams. Metro sensors are ignored. |
 | `title` | | Card heading (none by default). |
 | `height` | `360` | Map height in pixels. |
 | `theme` | `auto` | `auto` follows Home Assistant's dark mode; `light` or `dark` forces one. |
@@ -75,14 +75,14 @@ zones:            # optional: leave out to show every zone
 | `zones` | all | Only these zones (`zone.*` entities). |
 | `tile_url` | | Raster tile URL template (`{z}/{x}/{y}`) to use instead of the vector map. |
 
-The map fits itself to the routes until you pan or zoom it. Click a bus or a stop to open its sensor.
+The map fits itself to the routes until you pan or zoom it. Click a vehicle or a stop to open its sensor.
 
 ## Sensor attributes used
 
 | Attribute | Used for |
 | --- | --- |
 | `line`, `transport_mode`, `destination`, `direction`, `stop_name` | Row text and icon. |
-| `status` (`ok` / `no_service`), `stale`, `ramp_status` | Dimming and warning icons. |
+| `status` (`ok` / `no_service`), `stale`, `ramp_status`, `realtime` | Dimming and warning icons; a calendar icon when the next time is from the timetable. |
 | `arrival_times` (ISO list), `next_arrival` | Countdown and clock times. Without them the card falls back to the state's minutes. |
 | `line_color` | Line pill and route colour. |
-| `vehicles` | Bus IDs for the map markers. |
+| `vehicles` | The map markers: estimated positions glide toward the stop, GPS positions (`estimated: false`) are shown as they are. |

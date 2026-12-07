@@ -25,9 +25,13 @@ def async_setup(hass: HomeAssistant) -> None:
 )
 @callback
 def ws_route(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Route of a bus sensor's line per direction, as [[lat, lon], ...], with the stop's place on it."""
+    """Route of a sensor's line per direction, as [[lat, lon], ...], with the stop's place on it.
+
+    Bus lines have both directions; a train or tram sensor, which follows one direction,
+    has that one. Metro lines have none.
+    """
     # Imported here: sensor.py imports the coordinator, which this module must not depend on at load.
-    from .sensor import _key_from_unique_id
+    from .sensor import _key_from_unique_id, _line_of, stop_id_of
 
     reg = er.async_get(hass).async_get(msg["entity_id"])
     entry = hass.config_entries.async_get_entry(reg.config_entry_id) if reg and reg.platform == DOMAIN else None
@@ -36,16 +40,17 @@ def ws_route(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
         return
 
     transport = entry.data.get(CONF_TRANSPORT_TYPE, TRANSPORT_BUS)
-    stop_id = int(entry.data[CONF_STOP_ID])
-    key = _key_from_unique_id(transport, stop_id, reg.unique_id)
+    stop_id = stop_id_of(transport, entry.data[CONF_STOP_ID])
+    key = _key_from_unique_id(transport, stop_id, reg.unique_id) or ""
     coordinator = entry.runtime_data.coordinator
-    routes = coordinator.routes.get(key or "", {}) if transport == TRANSPORT_BUS else {}
+    routes = coordinator.routes.get(key, {})
     info = coordinator.info
+    line = _line_of(transport, key) if key else None
     connection.send_result(
         msg["id"],
         {
-            "line": key,
-            "color": info.line_colors.get(key or "") if info else None,
+            "line": line,
+            "color": info.line_colors.get(line or "") if info else None,
             "speed_mps": BUS_SPEED_MPS,
             "routes": [
                 {

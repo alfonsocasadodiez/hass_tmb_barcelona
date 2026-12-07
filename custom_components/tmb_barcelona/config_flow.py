@@ -32,17 +32,22 @@ from .api import (
     split_metro_key,
 )
 from .const import (
+    ALL_TRANSPORTS,
     CONF_APP_ID,
     CONF_APP_KEY,
     CONF_LINES,
     CONF_STOP_ID,
     CONF_STOP_NAME,
     CONF_TRANSPORT_TYPE,
+    DIRECTIONAL_TRANSPORTS,
     DOMAIN,
+    GTFS_TRANSPORTS,
+    TMB_TRANSPORTS,
     TRANSPORT_BUS,
-    TRANSPORT_METRO,
 )
 from .coordinator import TmbConfigEntry
+from .gtfs import arrivals as gtfs_arrivals
+from .transit import TransitError, get_hub, stop_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -67,8 +72,8 @@ def _existing_credentials(hass: HomeAssistant) -> tuple[str, str] | None:
 
 
 def _line_names(transport: str, keys: Any) -> list[str]:
-    """Line names from route keys ("L1_1" -> "L1" for metro; bus keys are names)."""
-    if transport == TRANSPORT_METRO:
+    """Line names from route keys ("L1_1" -> "L1" where lines have directions; bus keys are names)."""
+    if transport in DIRECTIONAL_TRANSPORTS:
         return _sort_lines({split_metro_key(k)[0] for k in keys})
     return _sort_lines(set(keys))
 
@@ -102,7 +107,7 @@ def _clean_lines(lines: list[str]) -> list[str]:
 def _transport_selector() -> SelectSelector:
     return SelectSelector(
         SelectSelectorConfig(
-            options=[TRANSPORT_BUS, TRANSPORT_METRO],
+            options=list(ALL_TRANSPORTS),
             translation_key=CONF_TRANSPORT_TYPE,
             mode=SelectSelectorMode.LIST,
         )
@@ -114,6 +119,8 @@ def _describe_lines(point: StopPoint) -> str:
     parts = []
     for line in _sort_lines(set(point.lines)):
         dests = sorted(point.lines[line])
+        if len(dests) > 3:  # Rodalies lines have many short runs
+            dests = [*dests[:3], "…"]
         parts.append(f"{line} → {' / '.join(dests)}" if dests else line)
     return ", ".join(parts)
 
@@ -137,33 +144,48 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
         self._app_id = ""
         self._app_key = ""
         self._transport = TRANSPORT_BUS
-        self._stop_id = 0
+        self._stop_id: int | str = 0
         self._info: StopInfo | None = None
         self._live_lines: list[str] = []
         self._location: dict[str, float] | None = None
         self._nearby: list[tuple[StopPoint, float]] = []
         self._picked: StopPoint | None = None
+        # A TMB step waiting for credentials: (step, its input).
+        self._resume: tuple[str, dict[str, Any]] | None = None
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Credentials, asked once and shared by every stop."""
-        if user_input is None and (existing := _existing_credentials(self.hass)):
-            self._app_id, self._app_key = existing
-            return await self.async_step_stop()
+        return await self.async_step_stop()
 
+    async def async_step_credentials(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """TMB credentials, asked once (the first time a TMB stop is added) and shared by every TMB stop."""
         errors: dict[str, str] = {}
         if user_input is not None:
             app_id, app_key = user_input[CONF_APP_ID].strip(), user_input[CONF_APP_KEY].strip()
             if not (error := await _validate_credentials(self.hass, app_id, app_key)):
                 self._app_id, self._app_key = app_id, app_key
+                if self._resume:
+                    step, resume_input = self._resume
+                    self._resume = None
+                    return await getattr(self, f"async_step_{step}")(resume_input)
                 return await self.async_step_stop()
             errors["base"] = error
 
         return self.async_show_form(
-            step_id="user",
+            step_id="credentials",
             data_schema=self.add_suggested_values_to_schema(CREDENTIALS_SCHEMA, user_input),
             errors=errors,
             description_placeholders={"api_url": "https://developer.tmb.cat"},
         )
+
+    def _needs_credentials(self, transport: str, step: str, user_input: dict[str, Any]) -> bool:
+        """TMB stops need credentials: reuse stored ones, or remember this step and ask."""
+        if transport not in TMB_TRANSPORTS or self._app_id:
+            return False
+        if existing := _existing_credentials(self.hass):
+            self._app_id, self._app_key = existing
+            return False
+        self._resume = (step, user_input)
+        return True
 
     async def async_step_stop(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """How to find the stop: on a map, or by its code."""
@@ -175,12 +197,14 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._transport = user_input[CONF_TRANSPORT_TYPE]
             self._location = user_input[CONF_LOCATION]
+            if self._needs_credentials(self._transport, "locate", user_input):
+                return await self.async_step_credentials()
             try:
                 index = await self._stop_index(self._transport)
             except TmbAuthError:
                 return self._ask_credentials_again()
-            except TmbError as err:
-                _LOGGER.warning("TMB stop list unavailable: %s", err)
+            except (TmbError, TransitError) as err:
+                _LOGGER.warning("%s stop list unavailable: %s", self._transport, err)
                 errors["base"] = "cannot_connect"
             else:
                 loc = self._location
@@ -213,11 +237,11 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
                 return await self.async_step_locate()
             self._picked = next((p for p, _ in self._nearby if str(p.code) == choice), None)
             try:
-                error = await self._load_stop(self._transport, int(choice))
+                error = await self._load_stop(self._transport, choice)
             except TmbAuthError:
                 return self._ask_credentials_again()
-            except TmbError as err:
-                _LOGGER.warning("TMB stop lookup failed: %s", err)
+            except (TmbError, TransitError) as err:
+                _LOGGER.warning("Stop lookup failed: %s", err)
                 error = "cannot_connect"
             if not error:
                 return await self.async_step_details()
@@ -246,16 +270,19 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_code(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Transport type and stop / station code, checked against TMB's stop list."""
+        """Transport type and stop / station code, checked against the operator's stop list."""
         errors: dict[str, str] = {}
         if user_input is not None:
             self._picked = None
+            transport = user_input[CONF_TRANSPORT_TYPE]
+            if self._needs_credentials(transport, "code", user_input):
+                return await self.async_step_credentials()
             try:
-                error = await self._load_stop(user_input[CONF_TRANSPORT_TYPE], int(user_input[CONF_STOP_ID]))
+                error = await self._load_stop(transport, str(user_input[CONF_STOP_ID]))
             except TmbAuthError:
                 return self._ask_credentials_again()
-            except TmbError as err:
-                _LOGGER.warning("TMB stop lookup failed: %s", err)
+            except (TmbError, TransitError) as err:
+                _LOGGER.warning("Stop lookup failed: %s", err)
                 error = "cannot_connect"
             if not error:
                 return await self.async_step_details()
@@ -267,7 +294,7 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Schema(
                     {
                         vol.Required(CONF_TRANSPORT_TYPE, default=TRANSPORT_BUS): _transport_selector(),
-                        vol.Required(CONF_STOP_ID): vol.All(vol.Coerce(int), vol.Range(min=1)),
+                        vol.Required(CONF_STOP_ID): str,
                     }
                 ),
                 user_input,
@@ -275,30 +302,53 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
-    async def _load_stop(self, transport: str, stop_id: int) -> str | None:
+    async def _load_stop(self, transport: str, code: str) -> str | None:
         """Look the stop up; return an error key, or None once it's ready for the details step."""
+        if transport in GTFS_TRANSPORTS:
+            hub = get_hub(self.hass, transport)
+            static = await hub.async_static()
+            stop_id: int | str | None = static.resolve(code)
+            info = stop_info(static, hub.system, stop_id) if stop_id else None
+            if stop_id is None or info is None:
+                return "invalid_stop"
+            realtime = await hub.async_realtime()
+            live = gtfs_arrivals(static, realtime, stop_id, time.time(), hub.system.per_direction)
+        else:
+            code = code.strip()
+            if not code.isdigit() or int(code) < 1:
+                return "invalid_stop"
+            stop_id = int(code)
+            client = TmbClient(async_get_clientsession(self.hass), self._app_id, self._app_key)
+            info = await client.stop_info(transport, stop_id)
+            if info is None:
+                return "invalid_stop"
+            live = await client.arrivals(transport, stop_id)
         unique_id = f"{DOMAIN}_{transport}_{stop_id}"
         if unique_id in self._async_current_ids(include_ignore=False):
             return "already_configured"
-        client = TmbClient(async_get_clientsession(self.hass), self._app_id, self._app_key)
-        info = await client.stop_info(transport, stop_id)
-        if info is None:
-            return "invalid_stop"
-        live = await client.arrivals(transport, stop_id)
         self._transport, self._stop_id, self._info = transport, stop_id, info
         self._live_lines = _line_names(transport, live)
         await self.async_set_unique_id(unique_id)
         return None
 
     async def _stop_index(self, transport: str) -> list[StopPoint]:
-        """All stops of one kind, cached for a few hours across flows (~1.4 MB for buses)."""
-        cache: dict[str, tuple[float, list[StopPoint]]] = self.hass.data.setdefault(_INDEX_CACHE, {})
+        """All stops of one kind, cached for a few hours across flows (~1.4 MB for TMB buses)."""
+        if transport in GTFS_TRANSPORTS:
+            # The hub keeps the timetable; its index is quick to rebuild but worth keeping.
+            static = await get_hub(self.hass, transport).async_static()
+        cache: dict[str, tuple[float, Any, list[StopPoint]]] = self.hass.data.setdefault(_INDEX_CACHE, {})
         cached = cache.get(transport)
+        if transport in GTFS_TRANSPORTS:
+            if cached and cached[1] is static:
+                return cached[2]
+            index = await self.hass.async_add_executor_job(static.stop_index)
+            cache[transport] = (time.monotonic(), static, index)
+            return index
         if cached and time.monotonic() - cached[0] < INDEX_TTL_S:
-            return cached[1]
+            return cached[2]
         client = TmbClient(async_get_clientsession(self.hass), self._app_id, self._app_key)
         index = await client.stop_index(transport)
-        cache[transport] = (time.monotonic(), index)
+        cache[transport] = (time.monotonic(), None, index)
         return index
 
     def _default_location(self) -> dict[str, float]:
@@ -309,8 +359,9 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
 
     def _ask_credentials_again(self) -> ConfigFlowResult:
         """Stored credentials stopped working: ask for new ones."""
+        self._app_id = self._app_key = ""
         return self.async_show_form(
-            step_id="user",
+            step_id="credentials",
             data_schema=CREDENTIALS_SCHEMA,
             errors={"base": "invalid_auth"},
             description_placeholders={"api_url": "https://developer.tmb.cat"},
@@ -320,14 +371,12 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
         """Display name and which lines to track."""
         assert self._info is not None
         if user_input is not None:
+            data: dict[str, Any] = {CONF_TRANSPORT_TYPE: self._transport, CONF_STOP_ID: self._stop_id}
+            if self._transport in TMB_TRANSPORTS:
+                data |= {CONF_APP_ID: self._app_id, CONF_APP_KEY: self._app_key}
             return self.async_create_entry(
                 title=user_input[CONF_STOP_NAME].strip(),
-                data={
-                    CONF_APP_ID: self._app_id,
-                    CONF_APP_KEY: self._app_key,
-                    CONF_TRANSPORT_TYPE: self._transport,
-                    CONF_STOP_ID: self._stop_id,
-                },
+                data=data,
                 options={
                     CONF_STOP_NAME: user_input[CONF_STOP_NAME].strip(),
                     CONF_LINES: _clean_lines(user_input.get(CONF_LINES, [])),
@@ -366,7 +415,7 @@ class TmbBarcelonaConfigFlow(ConfigFlow, domain=DOMAIN):
                 creds = {CONF_APP_ID: app_id, CONF_APP_KEY: app_key}
                 reauth_entry = self._get_reauth_entry()
                 for entry in self.hass.config_entries.async_entries(DOMAIN):
-                    if entry.entry_id != reauth_entry.entry_id:
+                    if entry.entry_id != reauth_entry.entry_id and CONF_APP_ID in entry.data:
                         # Each entry's update listener reloads it.
                         self.hass.config_entries.async_update_entry(entry, data={**entry.data, **creds})
                 return self.async_update_reload_and_abort(reauth_entry, data_updates=creds)
