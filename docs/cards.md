@@ -58,6 +58,11 @@ entities:
   - sensor.home_h12
   - sensor.home_v15
 height: 420
+hide_no_service: true
+center:           # optional: a fixed view instead of fitting the lines
+  latitude: 41.3874
+  longitude: 2.1686
+zoom: 14
 show_zones: true
 zones:            # optional: leave out to show every zone
   - zone.home
@@ -71,11 +76,14 @@ zones:            # optional: leave out to show every zone
 | `height` | `360` | Map height in pixels. |
 | `theme` | `auto` | `auto` follows Home Assistant's dark mode; `light` or `dark` forces one. |
 | `colors` | | Colour per line, as in the timetable card. |
+| `hide_no_service` | `false` | Draw only lines with a departure coming up. Lines appear and disappear as service starts and ends. |
+| `center` | | Fixed map position, `latitude` and `longitude` (or `[lat, lon]`). Without it, the map fits itself to the lines. |
+| `zoom` | `14` with `center` | Fixed zoom level. Without `center`, the map stays centred on the lines at this zoom. |
 | `show_zones` | `false` | Show Home Assistant zones. |
 | `zones` | all | Only these zones (`zone.*` entities). |
 | `tile_url` | | Raster tile URL template (`{z}/{x}/{y}`) to use instead of the vector map. |
 
-The map fits itself to the routes until you pan or zoom it. Click a vehicle or a stop to open its sensor.
+The map fits itself to the routes (or goes to the fixed `center` and `zoom`) until you pan or zoom it. Click a vehicle or a stop to open its sensor.
 
 ## Sensor attributes used
 
